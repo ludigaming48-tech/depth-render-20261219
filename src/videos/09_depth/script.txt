@@ -1,0 +1,13 @@
+[a] Gelas ini turun beberapa kilometer, lalu naik jauh lebih kecil.
+[b] Level satu, zona cahaya, sampai dua ratus meter.
+[c] Penyelam tabung udara biasa dibatasi sekitar lima puluh meter.
+[d] Level dua, zona senja, sampai seribu meter.
+[e] Level tiga, zona tengah malam, gelap total.
+[f] Ikan pemancing menyalakan umpan bercahaya, dan paus paruh Cuvier menyelam hampir tiga kilometer.
+[g] Titanic terbaring di sekitar 3.800 meter, tekanannya sekitar empat ratus kali permukaan.
+[h] Level empat, zona abisal, enam ribu meter. Di sini gelas mulai kempis, udara di busanya terperas.
+[i] Level lima, zona hadal, titik terdalam Palung Mariana, hampir sebelas kilometer.
+[j] Tekanannya lebih dari seribu kali permukaan.
+[k] Tahun 1960, Piccard dan Walsh turun ke sana dan bertahan sekitar dua puluh menit.
+[l] James Cameron menyusul sendirian tahun 2012.
+[m] Gelasnya naik lagi ke dek, jauh lebih kecil, tapi masih tersenyum.
