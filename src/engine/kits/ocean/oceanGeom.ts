@@ -52,7 +52,15 @@ export type Expr = 'neutral' | 'happy' | 'squint' | 'shock' | 'sweat' | 'strain'
 export type CupP = {p: V3; s?: number; expr?: Expr; bag?: boolean; creases?: number; lamp?: number; ry?: number; tilt?: number; v?: V3};   // v = velocity (m/s): bubble trails, speed lines
 export type GaugeP = {p: V3; val: number; text: string; expr: Expr; s?: number; shake?: number};
 export type Label = {text: string; sub?: string; p: V3; s?: number; tone?: 'ink' | 'red' | 'blue' | 'gold' | 'teal'; to?: V3};
+/** a hand-placed creature event: where, and seconds since it started (pure functions of the frame, the stage fills them) */
+export type Critter = {kind: 'turtle' | 'squid' | 'jelly' | 'amphi' | 'manta' | 'shark' | 'octo'; p: V3; ry?: number; t?: number; s?: number; k?: number};
+export type CtrlP = {depth: number; expr: Expr; s: number; dark?: number; alarm?: number};   // control room: the readouts, the cup-cam feed (face + size), a dark feed (0..1), a red alarm (0..1)
 export type OThings = {
+  ctrl?: CtrlP;                                          // the control room zone (OFFR) is the place being shown
+  ghost?: number;                                        // dashed outline of the cup's ORIGINAL size around cup 0 (0..1 opacity): makes the shrinkage legible
+  ink?: {p: V3; t: number};                              // squid ink cloud (seconds since the squirt)
+  escort?: {p: V3; n: number; r: number};                // a school that circles a moving centre (the cup)
+  critters?: Critter[];                                  // stage-driven creatures (the per-level events): where, heading, seconds since their entrance
   air?: boolean;                                         // the camera is above the water (deck shots)
   cups?: CupP[]; gauge?: GaugeP;
   wreck?: number;                                        // a flood of warm light on the Titanic bow (0..1)
@@ -78,6 +86,8 @@ export const OFFC: V3 = [400, 0, 0];
 export const CAB_R = 3.7, CAB_Y = 1.75;
 export const OFFF: V3 = [600, 0, 0];
 export const CABIN = (x: number, y: number, z: number): V3 => [OFFC[0] + x, y, OFFC[2] + z];
+export const OFFR: V3 = [800, 0, 0];
+export const RM = (x: number, y: number, z: number): V3 => [OFFR[0] + x, y, OFFR[2] + z];
 export const FOAMP = (x: number, y: number, z: number): V3 => [OFFF[0] + x, y, OFFF[2] + z];
 // ---------- solids (gates: camera collisions, occlusion) ----------
 export function staticSolids(): Box[] {

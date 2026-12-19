@@ -1,0 +1,19 @@
+// Set for "Tiang barber": the downtown block (barber shop on the near sidewalk) + the barber props.
+import React from 'react';
+import * as THREE from 'three';
+import type {Tod} from '../../engine/look/look';
+import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';
+import {Town, StreetClock} from '../../engine/kits/downtown/town';
+import {Car} from '../../engine/kits/downtown/street';
+import {BarberView} from '../../engine/kits/downtown/barber';
+import './townTweaks';
+import type {Stage} from './stage';
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
+export const useSetData = () => useMats();
+type P = {d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
+export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (<>
+  <Set m={d} f={f} /><Town tod={tod} /><StreetClock hours={st.clock} />
+  {st.cars.map((c, i) => <Car key={i} c={c} />)}
+  <BarberView t={st.barber} />
+</>);
+export const SetAfter: React.FC<P> = () => null;

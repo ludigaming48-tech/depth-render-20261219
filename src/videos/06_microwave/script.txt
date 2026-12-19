@@ -1,0 +1,14 @@
+[a] Oven microwave bermula dari sebatang cokelat yang meleleh di dalam saku.
+[b1] Begitu kisah yang beredar tentang Percy Spencer,
+[b2] insinyur Raytheon, tahun 1945.
+[c] Ia yatim, dan sejak umur dua belas tahun sudah bekerja di pabrik kumparan.
+[d] Di masa perang, ia membuat magnetron, tabung penghasil gelombang radar.
+[e] Suatu hari ia berdiri dekat radar yang menyala. Cokelat di sakunya meleleh.
+[f] Ia penasaran. Jagung ia taruh di dekat magnetron, lalu meletus jadi popcorn.
+[g] Lalu telur. Telur itu meledak tepat di wajah rekannya yang mengintip.
+[h] Delapan Oktober 1945, perusahaannya mendaftarkan paten memasak dengan gelombang mikro.
+[i] Oven pertama bernama Radarange: hampir dua meter tinggi, tiga ratus empat puluh kilo.
+[j] Harganya sekitar lima ribu dolar, dan butuh pendingin air.
+[k] Maka ia hanya disewa hotel dan restoran.
+[l] Baru tahun 1967 ada oven meja untuk rumah, seharga empat ratus sembilan puluh lima dolar.
+[m] Lain kali kamu menghangatkan nasi, ingat: oven itu lahir dari cokelat yang meleleh.

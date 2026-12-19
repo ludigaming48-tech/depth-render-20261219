@@ -1,0 +1,16 @@
+[a] Lampu lalu lintas pertama di dunia meledak di depan seorang polisi.
+[b] London, 1868. Jalan di depan gedung Parlemen penuh kereta kuda.
+[c] Pejalan kaki terjebak di pinggir jalan.
+[d] Seorang manajer kereta api, John Peake Knight, punya ide: pakai sinyal rel untuk jalan raya.
+[e] Sebuah tiang setinggi enam meter, dengan dua lengan merah.
+[f1] Siang hari: lengan terangkat berarti berhenti.
+[f2] Malam hari: lampu gas merah dan hijau.
+[g] Seorang polisi bertugas mengoperasikannya.
+[h] Desember 1868, lampu itu dinyalakan.
+[i] Januari 1869. Pipa gas di bawah trotoar bocor. Gas memenuhi tiang yang berongga.
+[j] Lalu meledak. Wajah polisi itu terbakar parah.
+[k] Tiang itu dibongkar dan tidak pernah diganti.
+[l] London hidup tanpa lampu lalu lintas selama lebih dari lima puluh tahun.
+[m] Lalu di Cleveland, lima Agustus 1914, lampu merah dan hijau dipasang di empat sudut perempatan.
+[n] Semuanya dihubungkan ke satu saklar di bilik pengendali. Kali ini pakai listrik, bukan gas.
+[o] Jadi lain kali kamu menunggu lampu merah, ingat: kamu sedang menunggu keturunan dari lampu yang meledak.

@@ -1,0 +1,9 @@
+[hook] Dulu, tukang cukur yang mencukur janggutmu juga yang mengambil darahmu.
+[church] Pada abad kedua belas, Gereja melarang para rohaniwan melakukan operasi. Siapa yang tahu cara memegang pisau tajam? Tukang cukur.
+[services] Jadi mereka mencukur. Mencabut gigi. Mengobati luka. Dan perawatan paling populer: mengeluarkan darah. Dokter percaya penyakit datang dari darah yang buruk.
+[staff] Konon, pasien disuruh menggenggam sebuah tongkat supaya urat di lengannya menonjol. Satu sayatan. Darah mengalir ke baskom.
+[pole] Lalu tongkat itu dipajang di depan toko. Merah dan putih, supaya semua orang tahu: di sini ada tukang bedah.
+[union] Tahun 1540, Inggris menyatukan tukang cukur dan ahli bedah dalam satu serikat. Lebih dari 200 tahun mereka berbagi satu pintu.
+[split] Tahun 1745, para ahli bedah pergi dan mendirikan perkumpulan sendiri. Para tukang cukur berhenti membedah. Tapi tiang itu tidak pernah diturunkan.
+[debate] Soal arti warnanya, sejarawan masih berdebat. Tapi tongkatnya nyata.
+[end] Jadi hari ini, setiap tiang yang berputar di jalan masih mengiklankan operasi yang tidak lagi dilakukan siapa pun di sana.

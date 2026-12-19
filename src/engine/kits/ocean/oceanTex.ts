@@ -164,3 +164,59 @@ export function paintStopwatch() {
   return tex(c);
 }
 export function paintMarker() { const c = cv(64, 256), g = c.getContext('2d')!; g.fillStyle = '#f2c230'; g.fillRect(0, 0, 64, 256); g.fillStyle = INK; for (let i = -2; i < 8; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(64, i * 64 - 32); g.lineTo(64, i * 64 + 4); g.lineTo(0, i * 64 + 36); g.closePath(); g.fill(); } const t = tex(c, true); return t; }
+
+// ---------- v2: the rock slope behind the cup + the control room screens ----------
+/** a rock face tile: chunky strata blocks with ink outlines and a lit top edge, wrapped so it repeats without a seam */
+export function paintRockWall(col = '#7a7f86', seed = 31) {
+  const S = 1024, c = cv(S, S), g = c.getContext('2d')!, r = rnd(seed), N = 44, pts: [number, number, number][] = [];
+  for (let i = 0; i < N; i++) pts.push([r() * S, r() * S, r()]);
+  const img = g.createImageData(S, S), d = img.data, base = parseInt(col.slice(1), 16), br = (base >> 16) & 255, bg = (base >> 8) & 255, bb = base & 255;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let d1 = 1e9, d2 = 1e9, k = 0;
+    for (let i = 0; i < N; i++) { let dx = Math.abs(x - pts[i][0]), dy = Math.abs(y - pts[i][1]); if (dx > S / 2) dx = S - dx; if (dy > S / 2) dy = S - dy; const dd = dx * dx + dy * dy * 1.6;   // cells squashed vertically: strata
+      if (dd < d1) { d2 = d1; d1 = dd; k = i; } else if (dd < d2) d2 = dd; }
+    const e = Math.sqrt(d2) - Math.sqrt(d1), sh = 0.86 + 0.26 * pts[k][2] + 0.05 * Math.sin(y / 38 + pts[k][2] * 6), edge = e < 6 ? 0.66 : e < 12 ? 0.88 : 1, lit = e > 12 && e < 20 ? 1.07 : 1, m = sh * edge * lit, o = (y * S + x) * 4;
+    d[o] = Math.min(255, br * m); d[o + 1] = Math.min(255, bg * m); d[o + 2] = Math.min(255, bb * m); d[o + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  return tex(c, true);
+}
+const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const zoneCol = (d: number) => d < 200 ? '#2ec4d8' : d < 1000 ? '#3f7fd6' : d < 4000 ? '#7a6be0' : d < 6000 ? '#c35ccb' : '#ff6a5e';
+const zoneName = (d: number) => d < 200 ? 'ZONA CAHAYA' : d < 1000 ? 'ZONA SENJA' : d < 4000 ? 'ZONA TENGAH MALAM' : d < 6000 ? 'ZONA ABISAL' : 'ZONA HADAL';
+/** the depth readout screen: header, a big number (real metres), the zone chip and the rule-of-thumb pressure (1 atm per about 10 m) */
+export function paintReadout(depth: number, alarm = 0) {
+  const W = 1024, H = 512, c = cv(W, H), g = c.getContext('2d')!, col = zoneCol(depth); g.textBaseline = 'middle'; g.textAlign = 'center';
+  g.fillStyle = alarm > 0.5 ? '#2a0c10' : '#06202a'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 2; for (let y = 0; y < H; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.fillStyle = col; g.font = `54px ${FONT}`; g.fillText('KEDALAMAN', W / 2, 52);
+  const txt = (depth < 1 ? '0' : fmt(depth)) + ' M'; const px = fitText(g, txt, 900, 230); g.font = `${px}px ${FONT}`; outText(g, txt, W / 2, 200, '#ffffff', '#04141a', 12);
+  g.fillStyle = col; rr(g, 150, 296, W - 300, 76, 38); g.fill(); g.fillStyle = '#04141a'; g.font = `50px ${FONT}`; g.fillText(zoneName(depth), W / 2, 336);
+  const atm = depth < 1 ? 1 : Math.round((1 + depth / 10) / 10) * 10; g.fillStyle = alarm > 0.5 ? '#ff6a5e' : '#ffd23a'; g.font = `62px ${FONT}`; g.fillText('TEKANAN ≈ ' + (depth < 1 ? '1' : fmt(atm)) + ' ATM', W / 2, 438);
+  g.fillStyle = 'rgba(255,255,255,.5)'; g.font = `32px ${FONT}`; g.fillText('SKEMA: ± 1 ATM PER 10 M', W / 2, 488);
+  return tex(c);
+}
+/** the cup-cam feed: marine snow, a diagram cup (its real size dashed, the squeezed size solid), a face, "CAM 1 / LIVE" */
+export function paintFeed(expr: Expr, s: number, dark: number) {
+  const S = 768, c = cv(S, S), g = c.getContext('2d')!, r = rnd(7); g.lineCap = g.lineJoin = 'round';
+  const bg = g.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.72); bg.addColorStop(0, dark > 0.5 ? '#0a0f18' : '#1d5878'); bg.addColorStop(1, '#040a12'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+  g.fillStyle = 'rgba(220,245,255,.55)'; for (let i = 0; i < 70; i++) { const q = 2 + r() * 4; g.fillRect(r() * S, r() * S, q, q); }
+  const cx = S / 2, cy = S / 2 + 16, body = (k: number, fill: string, stroke: string, dash: boolean) => { const tw = 150 * k, bw = 108 * k, hh = 186 * k; g.beginPath(); g.moveTo(cx - tw, cy - hh); g.lineTo(cx + tw, cy - hh); g.lineTo(cx + bw, cy + hh); g.lineTo(cx - bw, cy + hh); g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); } g.lineWidth = dash ? 7 : 10; g.strokeStyle = stroke; g.setLineDash(dash ? [26, 18] : []); g.stroke(); g.setLineDash([]); };
+  body(1, '', '#ffd23a', true);
+  body(s, '#fbfaf3', INK, false);
+  g.fillStyle = '#18b6c9'; g.fillRect(cx - 140 * s, cy - 120 * s, 280 * s, 44 * s);   // the teal band, roughly
+  g.drawImage(faceCanvas(expr), cx - 100 * s, cy - 78 * s, 200 * s, 200 * s);
+  if (dark > 0.5) { g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(0, 0, S, S); g.fillStyle = '#fff2a8'; g.beginPath(); g.arc(cx + 120 * s, cy - 90 * s, 9, 0, 7); g.fill(); }
+  g.fillStyle = INK; rr(g, 28, 28, 190, 64, 16); g.fill(); g.fillStyle = '#fff'; g.font = `38px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('CAM 1', 46, 62);
+  g.fillStyle = '#ff3b3b'; g.beginPath(); g.arc(S - 150, 62, 14, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText('LIVE', S - 126, 62);
+  g.fillStyle = '#ffd23a'; g.font = `30px ${FONT}`; g.textAlign = 'center'; g.fillText(dark > 0.5 ? 'SINYAL REDUP' : 'PUTUS-PUTUS = UKURAN AWAL', S / 2, S - 34);
+  return tex(c);
+}
+/** the depth profile bar: five zone bands (the world scale), tick labels, a marker travels along it (3D) */
+export function paintProfile() {
+  const W = 256, H = 768, c = cv(W, H), g = c.getContext('2d')!; g.fillStyle = '#06202a'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const edges = [0, 0.141, 0.282, 0.565, 0.706, 1], cols = ['#2ec4d8', '#3f7fd6', '#7a6be0', '#c35ccb', '#ff6a5e'], y0 = 60, hh = H - 120;
+  for (let i = 0; i < 5; i++) { g.fillStyle = cols[i]; g.fillRect(70, y0 + edges[i] * hh, 70, (edges[i + 1] - edges[i]) * hh - 4); g.fillStyle = '#04141a'; g.font = `44px ${FONT}`; g.fillText(String(i + 1), 105, y0 + (edges[i] + edges[i + 1]) / 2 * hh); }
+  g.font = `30px ${FONT}`; g.fillStyle = '#e8fbff'; g.textAlign = 'left'; [['0', 0], ['200', 0.141], ['1.000', 0.282], ['4.000', 0.565], ['6.000', 0.706], ['10.935', 1]].forEach(([t, u]) => g.fillText(String(t), 150, y0 + (u as number) * hh));
+  g.textAlign = 'center'; g.fillStyle = '#ffd23a'; g.font = `34px ${FONT}`; g.fillText('M', 128, 28);
+  return tex(c);
+}
+export const profileFrac = (yRel: number) => Math.min(1, Math.max(0, yRel / 170));

@@ -8,6 +8,8 @@ import type {PersonP} from '../../chars/rig';
 import {paintRust, paintSeabed, paintSteel, paintPorthole, paintStopwatch, paintDot} from './oceanTex';
 import {M, P, Seg, S3, cyl, sph, box, pln, circ, cone, cone8, ico, tor, hemi, cl, ease, hash, Cup, Gauge, Ship, Sea, SkyAir, Signs, DiverGear, DiveStage, Label3D, gaugeMat} from './oceanA';
 import {SURF, SEABED, TIT_C, TIT_Y, TIT_SEC, TRENCH_X, OFFC, OFFF, CAB_R, CAB_Y, depthY, type V3, type OThings} from './oceanGeom';
+import {Slope, Events} from './oceanC';
+import {ControlRoom} from './oceanD';
 export {staticSolids, standOn} from './oceanGeom';
 
 let _B: any = null;
@@ -180,7 +182,7 @@ const Puff: React.FC<{p: NonNullable<OThings['puff']>; b: any}> = ({p, b}) => (<
 const Shafts: React.FC<{m: any; f: number; k: number}> = ({m, f, k}) => (<group>{Array.from({length: 9}, (_, i) => <mesh key={i} geometry={pln} material={m.shaft} position={[-14 + i * 4.2 + Math.sin(f * 0.012 + i) * 0.8, SURF - 17, -6 - hash(i) * 5]} rotation={[0, 0, 0.32]} scale={[1.6 + hash(i + 3) * 1.8, 34, 1]} renderOrder={-1} />)}{void k}</group>);
 
 // ---------- the whole kit ----------
-export const OceanView: React.FC<{t: OThings; f?: number; cam?: THREE.Vector3; people?: PersonP[]}> = ({t, f = 0, cam, people = []}) => { const m = M(), b = MB(); if (!m || !b) return null; const c = cam ?? new THREE.Vector3(0, 1.5, 10), fx = t.fx ?? {}, cup0 = t.cups?.[0], inside = !!(t.foam || t.cabin), bsrc = t.bubbleSrc ?? cup0;
+export const OceanView: React.FC<{t: OThings; f?: number; cam?: THREE.Vector3; people?: PersonP[]}> = ({t, f = 0, cam, people = []}) => { const m = M(), b = MB(); if (!m || !b) return null; const c = cam ?? new THREE.Vector3(0, 1.5, 10), fx = t.fx ?? {}, cup0 = t.cups?.[0], inside = !!(t.foam || t.cabin || t.ctrl), bsrc = t.bubbleSrc ?? cup0;
   return (<>
     {t.air && <SkyAir m={m} cam={c} />}
     {!inside && <Sea m={m} cam={c} f={f} />}<Ship m={m} f={f} /><Signs m={m} />
@@ -189,6 +191,7 @@ export const OceanView: React.FC<{t: OThings; f?: number; cam?: THREE.Vector3; p
     <Shoal b={b} f={f} c={[6, -38, -7]} n={12} r={4} w={0.02} a={b.fishD} z={b.fishD} />{Array.from({length: 14}, (_, i) => <mesh key={i} geometry={sph} material={b.dotC} position={[-4 + hash(i) * 14, -34 - hash(i + 2) * 12, -8 + hash(i + 4) * 6]} scale={S3(0.05)} />)}
     <Jelly b={b} f={f} p={[-6.5, -18, -4]} s={1.1} mat={b.jelly} seed={1} /><Jelly b={b} f={f} p={[7, -38, -6]} s={1.3} mat={b.jellyC} seed={3} /><Jelly b={b} f={f} p={[4.5, -74, -8]} s={1.6} mat={b.jellyC} seed={5} /><Jelly b={b} f={f} p={[-6.5, -112, -6]} s={2.0} mat={b.jellyP} seed={7} />
     <Titanic m={m} b={b} /><Floor m={m} b={b} f={f} />
+    {!inside && <Slope m={m} b={b} f={f} cam={c} />}{!inside && <Events critters={t.critters} escort={t.escort} ink={t.ink} ghost={t.ghost} cup0={cup0} cam={c} f={f} m={m} b={b} />}{t.ctrl && <ControlRoom c={t.ctrl} f={f} m={m} />}
     {t.cups?.map((q, i) => <Cup key={i} c={q} cam={c} f={f} m={m} cable={i === 0 && t.cable} />)}
     {t.gauge && <Gauge g={t.gauge} cam={c} f={f} m={m} />}
     {t.angler && <Angler b={b} m={m} a={t.angler} f={f} />}{t.whale && <Whale b={b} m={m} w={t.whale} f={f} />}

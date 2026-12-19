@@ -5,7 +5,7 @@ export const SOLIDS: Box[] = [...staticSolids()];
 export const LOGIC_SOLIDS: Box[] = staticSolids().filter((b) => /deck table|winch drum/.test(b[6]));
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [
   {key: 'g0', kind: 'OCCL', why: 'the subject IS the Titanic bow: its prop box lies inside the bow solid, so the checker sees the subject "behind" its own hull'},
-  {key: 'g2', kind: 'OCCL', why: 'same: the subject is the Titanic bow itself'},
+  {key: 'g1', kind: 'OCCL', why: 'same: the subject is the Titanic bow itself (wide shot with the cup)'},
 ];
 export const DYN_SOLIDS = (_st: any): Box[] => [];
 /** surfaces people stand on besides the ground: the dive stage on the rope at 50 m */
